@@ -77,6 +77,10 @@
         enable = true;
         # Uninstall any Homebrew formula/cask not listed below on each rebuild
         onActivation.cleanup = "uninstall";
+        # Mac App Store apps (needs you signed into the App Store)
+        masApps = {
+          "uBlock Origin Lite" = 6745342698; # Safari extension by Raymond Hill
+        };
         brews = [
           "herdr"  # agent multiplexer (nixpkgs lags behind upstream)
         ];
