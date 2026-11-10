@@ -44,10 +44,12 @@
 	  ]))
         ];
 
-      # Let uv use the Nix-provided Python instead of downloading its own
+      # Let uv use the Nix-provided Python (first python3 on PATH) instead of
+      # downloading its own. Don't set UV_PYTHON: for `uv pip` it means "install
+      # into this interpreter", which bypasses the project's .venv.
       environment.variables = {
         UV_PYTHON_DOWNLOADS = "never";
-        UV_PYTHON = "${pkgs.python314}/bin/python3.14";
+        UV_PYTHON_PREFERENCE = "only-system";
       };
       fonts.packages = with pkgs; [
           nerd-fonts.iosevka
