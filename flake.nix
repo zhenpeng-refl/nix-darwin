@@ -83,6 +83,7 @@
         masApps = {
           "uBlock Origin Lite" = 6745342698; # Safari extension by Raymond Hill
           "GoLinks for Safari" = 1478821913; # go/ links in Safari
+          Xcode = 497799835;
         };
         brews = [
           "herdr"  # agent multiplexer (nixpkgs lags behind upstream)
