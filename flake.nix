@@ -84,6 +84,8 @@
           "uBlock Origin Lite" = 6745342698; # Safari extension by Raymond Hill
           "GoLinks for Safari" = 1478821913; # go/ links in Safari
           Xcode = 497799835;
+          Magnet = 441258766; # window snapping (paid: buy once in the App Store first)
+          "Capital One Shopping Extension" = 1477110326; # Safari extension
         };
         brews = [
           "herdr"  # agent multiplexer (nixpkgs lags behind upstream)
