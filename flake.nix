@@ -97,6 +97,7 @@
           "mos"        # Mos: smooth scrolling, separate mouse/trackpad direction
           "macgesture" # MacGesture: global mouse gestures
           "logi-options+" # Logi Options+ (successor to the discontinued Logitech Options)
+          "orion"      # Orion browser (Kagi, WebKit-based)
         ];
       };
       # Set Git commit hash for darwin-version.
