@@ -32,7 +32,17 @@
 	  gh
 	  zellij
 	  orbstack
-	  tailscale-gui  # Tailscale menu-bar app (+ `tailscale` CLI)
+	  # `tailscale up` always accepts the tailnet's subnet routes, so a bare
+	  # `tailscale up` works with no flags, even on a fresh login or after
+	  # key expiry. Other subcommands pass through. hiPrio wins over the
+	  # `tailscale` that services.tailscale installs.
+	  (pkgs.lib.hiPrio (pkgs.writeShellScriptBin "tailscale" ''
+	    if [ "''${1-}" = up ]; then
+	      shift
+	      exec ${pkgs.tailscale}/bin/tailscale up --accept-routes "$@"
+	    fi
+	    exec ${pkgs.tailscale}/bin/tailscale "$@"
+	  ''))
 	  rclone  # mount GCS buckets: `rclone nfsmount` (no macFUSE needed)
 	  (google-cloud-sdk.withExtraComponents (with google-cloud-sdk.components; [
 	    alpha
@@ -51,6 +61,15 @@
         UV_PYTHON_DOWNLOADS = "never";
         UV_PYTHON_PREFERENCE = "only-system";
       };
+      # Tailscale: open-source tailscaled as a launchd daemon (no menu-bar app;
+      # the GUI app burned CPU redrawing our ~2k-node tailnet). Provides the
+      # `tailscale` CLI. Connect with plain `tailscale up` (no sudo; see the
+      # wrapper in systemPackages for the flags it adds).
+      services.tailscale.enable = true;
+      # tailscaled-on-macOS doesn't configure system DNS. The module maps
+      # *.ts.net to MagicDNS; also send the tailnet's split-DNS domain there.
+      environment.etc."resolver/i.reflectionai.dev".text = "nameserver 100.100.100.100\n";
+
       fonts.packages = with pkgs; [
           nerd-fonts.iosevka
           nerd-fonts.iosevka-term
