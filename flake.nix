@@ -116,6 +116,7 @@
           "macgesture" # MacGesture: global mouse gestures
           "logi-options+" # Logi Options+ (successor to the discontinued Logitech Options)
           "orion"      # Orion browser (Kagi, WebKit-based)
+          "opencode-desktop" # OpenCode desktop app
         ];
       };
       # Set Git commit hash for darwin-version.
